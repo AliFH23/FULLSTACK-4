@@ -3,6 +3,7 @@ import {
   createProductController,
   getAllProductsController,
   getProductByIdController,
+  getProductsByCategoryNameController,
   updateProductController,
   deleteProductController,
 } from "../controller/products.Controller.js";
@@ -12,11 +13,12 @@ import { protect, authorize } from "../middleware/auth.Middleware.js";
 
 const router = express.Router();
 
-// عامة: أي حدا بيقدر يشوف المنتجات
+// عامة
 router.get("/products", getAllProductsController);
+router.get("/products/category/:name", getProductsByCategoryNameController);
 router.get("/products/:id", getProductByIdController);
 
-// محمية: التاجر أو الأدمن بس
+// محمية: التاجر أو الأدمن
 router.post("/products", protect, authorize("trader", "admin"), validate(createProductSchema), createProductController);
 router.put("/products/:id", protect, authorize("trader", "admin"), validate(updateProductSchema), updateProductController);
 router.delete("/products/:id", protect, authorize("trader", "admin"), deleteProductController);

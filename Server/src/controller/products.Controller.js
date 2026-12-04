@@ -2,6 +2,7 @@ import {
   createProduct,
   getAllProducts,
   getProductById,
+  getProductsByCategoryName,
   updateProduct,
   deleteProduct,
 } from "../models/products.Model.js";
@@ -19,7 +20,7 @@ const checkOwnership = async (req) => {
   }
 };
 
-// CREATE: created_by بنقرأه من الـ token مش من الـ body
+// CREATE: created_by بنقرأه من الـ token
 export const createProductController = asyncHandler(async (req, res) => {
   const newProduct = await createProduct({ ...req.body, created_by: req.user.id });
   res.status(201).json({ message: "product added successfully", product: newProduct });
@@ -38,6 +39,14 @@ export const getProductByIdController = asyncHandler(async (req, res) => {
     throw new AppError("product not found", 404);
   }
   res.status(200).json({ product });
+});
+
+// READ: حسب اسم الـ category
+// إذا ما في منتجات بنرجّع 200 مع [] لأن البحث نجح، بس ما لقى نتائج
+export const getProductsByCategoryNameController = asyncHandler(async (req, res) => {
+  const { name } = req.params;
+  const products = await getProductsByCategoryName(name);
+  res.status(200).json({ products });
 });
 
 // UPDATE

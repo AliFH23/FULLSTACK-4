@@ -26,16 +26,26 @@ export const createProduct = async ({ name, description, price, stock = 0, image
   return result.rows[0];
 };
 
-// READ: الكل، مع JOIN
+// READ: الكل
 export const getAllProducts = async () => {
   const result = await pool.query(`${PRODUCT_WITH_DETAILS} ORDER BY p.id`);
   return result.rows;
 };
 
-// READ: حسب id، مع JOIN
+// READ: حسب id
 export const getProductById = async (id) => {
   const result = await pool.query(`${PRODUCT_WITH_DETAILS} WHERE p.id = $1`, [id]);
   return result.rows[0];
+};
+
+// READ: حسب اسم الـ category
+// ILIKE = بدون تفرقة بين الحروف الكبيرة والصغيرة
+export const getProductsByCategoryName = async (name) => {
+  const result = await pool.query(
+    `${PRODUCT_WITH_DETAILS} WHERE c.name ILIKE $1 ORDER BY p.id`,
+    [name]
+  );
+  return result.rows;
 };
 
 // UPDATE
